@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siona Madhale — Marketing Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0e0e;
+  --cream: #f5f0e8;
+  --warm: #ede7d8;
+  --accent: #c84b2f;
+  --blue: #2c5f8a;
+  --gold: #b8964a;
+  --muted: #7a7060;
+  --line: rgba(14,14,14,0.1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(245,240,232,0.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#fff;background:var(--accent);padding:0.6rem 1.4rem;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:#a53a20;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;padding-top:4.5rem;}
+.hero-left{padding:6rem 4rem 5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);}
+.hero-tag{display:inline-flex;align-items:center;gap:0.75rem;margin-bottom:2rem;opacity:0;animation:fadeUp 0.9s 0.15s forwards;}
+.pulse{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(1.5);}}
+.hero-tag span{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);}
+h1.name{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(4rem,8vw,7rem);line-height:0.95;letter-spacing:-0.02em;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.9s 0.3s forwards;}
+h1.name em{font-style:italic;color:var(--accent);display:block;}
+.hero-role{font-family:'Syne',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.9s 0.45s forwards;}
+.hero-bio{font-size:1.1rem;line-height:1.85;color:#3d3730;max-width:500px;margin-bottom:3rem;opacity:0;animation:fadeUp 0.9s 0.6s forwards;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.9s 0.75s forwards;}
+.btn-solid{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.9rem 2.2rem;background:var(--ink);color:var(--cream);text-decoration:none;border:1px solid var(--ink);transition:all 0.25s;}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);}
+.btn-ghost{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.9rem 2.2rem;background:transparent;color:var(--ink);text-decoration:none;border:1px solid var(--line);transition:all 0.25s;}
+.btn-ghost:hover{border-color:var(--ink);}
+
+.hero-right{display:flex;flex-direction:column;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;flex:1;}
+.stat-cell{padding:3rem 2.5rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;animation:fadeIn 0.8s forwards;}
+.stat-cell:nth-child(1){animation-delay:0.5s;}
+.stat-cell:nth-child(2){animation-delay:0.65s;border-right:none;}
+.stat-cell:nth-child(3){animation-delay:0.8s;border-bottom:none;}
+.stat-cell:nth-child(4){animation-delay:0.95s;border-right:none;border-bottom:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:3.8rem;line-height:1;color:var(--accent);margin-bottom:0.3rem;}
+.stat-lbl{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.hero-skills{padding:2rem 2.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0.5rem;}
+.skill-pill{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.35rem 0.8rem;border:1px solid var(--line);color:var(--muted);transition:all 0.2s;cursor:default;}
+.skill-pill:hover{border-color:var(--accent);color:var(--accent);}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;background:var(--ink);padding:0.9rem 0;}
+.marquee-inner{display:flex;gap:4rem;white-space:nowrap;animation:marqueeScroll 35s linear infinite;}
+.m-item{font-family:'Syne',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(184,150,74,0.7);display:flex;align-items:center;gap:1.5rem;}
+.m-item::after{content:'✦';font-size:0.45rem;color:var(--accent);opacity:0.6;}
+
+/* SECTIONS */
+.sec{padding:8rem 4rem;}
+.sec-alt{background:var(--warm);}
+.sec-dark{background:var(--ink);}
+.sec-head{display:flex;align-items:flex-start;gap:2rem;margin-bottom:5rem;}
+.sec-num{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:var(--accent);padding-top:0.6rem;flex-shrink:0;}
+.sec-dark .sec-num{color:var(--gold);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.05;}
+.sec-title em{font-style:italic;color:var(--accent);}
+.sec-dark .sec-title{color:var(--cream);}
+.sec-dark .sec-title em{color:var(--gold);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ══════════════════════════════════
+   WORK CARDS — rich illustrated style
+══════════════════════════════════ */
+.work-intro{font-size:1.05rem;color:#3d3730;font-style:italic;max-width:600px;margin-bottom:4rem;}
+
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:stretch;}
+
+.wc{
+  border-radius:2px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+  cursor:pointer;
+}
+.wc:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.1);}
+
+/* channel pills inside card visuals */
+.wc-channel-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.85rem;}
+.wc-channel-pills span{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.2);padding:0.15rem 0.5rem;}
+
+/* Card visual area */
+.wc-visual{
+  height:180px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.wc.wide .wc-visual{height:200px;}
+
+/* SVG / brand art inside card */
+.wc-visual svg{position:relative;z-index:1;}
+.wc-visual .brand-wordmark{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+}
+.brand-name{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  letter-spacing:0.05em;
+  text-align:center;
+}
+.brand-sub{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  opacity:0.6;
+  text-align:center;
+}
+
+/* Card body */
+.wc-body{padding:1.5rem;display:flex;flex-direction:column;gap:0.6rem;flex:1;}
+.wc-tag{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.wc-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.2rem;line-height:1.2;color:var(--ink);}
+.wc-metric{font-size:0.88rem;color:#5a5048;line-height:1.5;flex:1;}
+.wc-links{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--line);}
+.wc-link{
+  font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.35rem;
+  transition:opacity 0.2s;
+}
+.wc-link:hover{opacity:0.7;}
+.wc-link svg{width:9px;height:9px;}
+.wc-link.secondary{color:var(--muted);}
+
+/* ── Individual card themes ── */
+
+/* SafEarth */
+.bg-safearth{background:linear-gradient(135deg,#0d3d2e 0%,#1a6b4a 60%,#2d9e6e 100%);}
+
+/* Aashiyana */
+.bg-aashiyana{background:linear-gradient(135deg,#3d2b1a 0%,#8b5e3c 60%,#c4854d 100%);}
+
+/* I-PAC */
+.bg-ipac{background:linear-gradient(135deg,#0d1b3e 0%,#1a3a7a 60%,#2952b3 100%);}
+
+/* Vinsan / Casino */
+.bg-vinsan{background:linear-gradient(135deg,#1a0a2e 0%,#4a1a7a 50%,#8b2be2 100%);}
+
+/* AstroTell */
+.bg-astro{background:linear-gradient(135deg,#0d0d2e 0%,#1a1a5c 50%,#4040c8 100%);}
+
+/* TEDx */
+.bg-tedx{background:linear-gradient(135deg,#2e0000 0%,#8b0000 50%,#e60000 100%);}
+
+/* SafEarth Social */
+.bg-safearth2{background:linear-gradient(135deg,#0d3d2e 0%,#1a6b4a 40%,#f5a623 100%);}
+
+/* BJP / Political */
+.bg-bjp{background:linear-gradient(135deg,#1a0d00 0%,#5c3000 50%,#ff7300 100%);}
+
+/* Newsroom / Media */
+.bg-media{background:linear-gradient(135deg,#1a1a1a 0%,#3d3d3d 60%,#666 100%);}
+
+/* Match Lagaa */
+.bg-match{background:linear-gradient(135deg,#001a0d 0%,#004d26 50%,#007a3d 100%);}
+
+/* Brand Copy */
+.bg-copy{background:linear-gradient(135deg,#1a1015 0%,#3d2535 50%,#7a4060 100%);}
+
+
+/* ══════════════════════════════════
+   EXPERIENCE
+══════════════════════════════════ */
+.exp-list{display:flex;flex-direction:column;}
+.exp-row{display:grid;grid-template-columns:200px 1fr;gap:4rem;padding:3.5rem 0;border-bottom:1px solid var(--line);}
+.exp-row:last-child{border-bottom:none;}
+.exp-period{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.5rem;}
+.exp-co{font-family:'Syne',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;}
+.exp-loc{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.75rem;}
+.badge{display:inline-block;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.65rem;}
+.badge-b2b{background:rgba(44,95,138,0.1);color:var(--blue);}
+.badge-b2c{background:rgba(200,75,47,0.1);color:var(--accent);}
+.badge-both{background:rgba(184,150,74,0.1);color:var(--gold);}
+.exp-role{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.75rem;line-height:1.15;margin-bottom:1.25rem;}
+.exp-points{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.exp-points li{display:flex;gap:0.85rem;font-size:0.98rem;color:#3d3730;line-height:1.65;}
+.exp-points li::before{content:'→';color:var(--accent);font-size:0.8rem;flex-shrink:0;margin-top:0.3rem;}
+.kpi{color:var(--accent);font-weight:600;}
+
+/* ══════════════════════════════════
+   RESULTS
+══════════════════════════════════ */
+.results-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,0.08);}
+.r-cell{padding:3.5rem 2.5rem;border-right:1px solid rgba(255,255,255,0.08);}
+.r-cell:last-child{border-right:none;}
+.r-big{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:4.5rem;line-height:1;color:var(--gold);margin-bottom:0.4rem;}
+.r-ctx{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:0.6rem;}
+.r-desc{font-size:0.95rem;color:rgba(245,240,232,0.65);line-height:1.55;}
+
+/* ══════════════════════════════════
+   CHANNELS
+══════════════════════════════════ */
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.ch-card{padding:2.5rem;border:1px solid var(--line);background:var(--cream);position:relative;transition:box-shadow 0.3s;}
+.ch-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.ch-card:hover::before{transform:scaleX(1);}
+.ch-card:hover{box-shadow:0 8px 40px rgba(0,0,0,0.07);}
+.ch-icon{font-size:1.6rem;margin-bottom:1rem;}
+.ch-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;}
+.ch-desc{font-size:0.95rem;color:#3d3730;line-height:1.65;}
+.ch-tools{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.35rem;}
+.tool{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;padding:0.2rem 0.6rem;background:rgba(200,75,47,0.07);color:var(--accent);}
+
+/* ══════════════════════════════════
+   ABOUT
+══════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.about-col{padding:0 4rem 0 0;}
+.about-col+.about-col{padding:0 0 0 4rem;border-left:1px solid var(--line);}
+.about-quote{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.85rem;line-height:1.5;margin-bottom:2rem;}
+.about-quote mark{background:none;color:var(--accent);}
+.about-body{font-size:1rem;line-height:1.85;color:#3d3730;}
+.about-body p+p{margin-top:1.25rem;}
+.cred-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;margin-top:2.5rem;}
+.edu-item{margin-bottom:1.75rem;}
+.edu-degree{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.25rem;line-height:1.25;margin-bottom:0.2rem;}
+.edu-school{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:var(--muted);}
+.cert-item{display:flex;align-items:flex-start;gap:1rem;padding:0.85rem 0;border-bottom:1px solid var(--line);}
+.cert-item:last-child{border-bottom:none;}
+.cert-dot{width:6px;height:6px;background:var(--gold);flex-shrink:0;margin-top:0.5rem;}
+.cert-name{font-size:0.98rem;color:#3d3730;line-height:1.4;}
+.cert-by{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);display:block;margin-top:0.15rem;}
+.lang-row{display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1rem;}
+.lang-chip{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.8rem;border:1px solid var(--line);color:var(--muted);}
+.live-links{display:flex;flex-direction:column;gap:0.5rem;margin-top:1rem;}
+.live-link{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--accent);text-decoration:none;}
+.live-link:hover{text-decoration:underline;}
+
+/* ══════════════════════════════════
+   CONTACT
+══════════════════════════════════ */
+.contact-wrap{text-align:center;padding:9rem 4rem;}
+.contact-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
+.contact-heading{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,6vw,5.5rem);color:var(--cream);line-height:1.05;margin-bottom:1rem;}
+.contact-heading em{font-style:italic;color:var(--gold);}
+.contact-sub{font-size:1.05rem;color:rgba(245,240,232,0.5);margin-bottom:4rem;}
+.contact-row{display:flex;justify-content:center;border:1px solid rgba(255,255,255,0.08);max-width:800px;margin:0 auto 4rem;flex-wrap:wrap;}
+.c-item{flex:1;min-width:180px;padding:2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.08);text-decoration:none;transition:background 0.2s;}
+.c-item:last-child{border-right:none;}
+.c-item:hover{background:rgba(255,255,255,0.04);}
+.c-lbl{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;}
+.c-val{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);}
+.drive-section{margin-top:3rem;}
+.drive-title{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:1.25rem;}
+.drive-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;}
+.drive-btn{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.5rem 1.1rem;border:1px solid rgba(255,255,255,0.12);color:rgba(245,240,232,0.45);text-decoration:none;transition:all 0.2s;}
+.drive-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* FOOTER */
+footer{background:#080808;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer span{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.2);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes marqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:1.1rem 2rem;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:6rem 2rem 3rem;border-right:none;}
+  .hero-right{border-top:1px solid var(--line);}
+  .sec{padding:6rem 2rem;}
+  .work-grid{grid-template-columns:1fr 1fr;}
+  .exp-row{grid-template-columns:1fr;gap:1.25rem;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-col+.about-col{border-left:none;border-top:1px solid var(--line);padding:3rem 0 0;margin-top:3rem;}
+  .about-col{padding:0;}
+  .ch-grid{grid-template-columns:1fr 1fr;}
+  .results-strip{grid-template-columns:1fr 1fr;}
+  .r-cell:nth-child(2){border-right:none;}
+  .r-cell:nth-child(3){border-top:1px solid rgba(255,255,255,0.08);}
+}
+@media(max-width:700px){
+  .nav-links{display:none;}
+  .work-grid{grid-template-columns:1fr;}
+  .ch-grid{grid-template-columns:1fr;}
+  .results-strip{grid-template-columns:1fr;}
+  .r-cell{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);}
+  footer{padding:1.5rem 2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">Siona Madhale</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#results">Impact</a></li>
+    <li><a href="#channels">Channels</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="pulse"></div>
+      <span>Marketing Portfolio · 2026 · Bengaluru, India</span>
+    </div>
+    <h1 class="name">Siona<br><em>Madhale</em></h1>
+    <p class="hero-role">Brand Strategy · Marketing Automation · Content Marketing</p>
+    <p class="hero-bio">8 years architecting multi-channel campaigns that convert — from B2B lead pipelines and marketing automation workflows to B2C brand storytelling at scale. I speak fluent data and think in narratives.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-solid">View My Work</a>
+      <a href="https://drive.google.com/drive/folders/1N90fNPvms8MxEVTmaw1vzfoFlDNAq1rj" target="_blank" class="btn-ghost">Portfolio Drive ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-num">8+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat-cell"><div class="stat-num">2M+</div><div class="stat-lbl">Users Reached Daily</div></div>
+      <div class="stat-cell"><div class="stat-num">20+</div><div class="stat-lbl">Brands Managed</div></div>
+      <div class="stat-cell"><div class="stat-num">6</div><div class="stat-lbl">Active Channels</div></div>
+    </div>
+    <div class="hero-skills">
+      <span class="skill-pill">Marketing Automation</span>
+      <span class="skill-pill">Adobe Campaign</span>
+      <span class="skill-pill">HubSpot · WebEngage</span>
+      <span class="skill-pill">Email · SMS · Push</span>
+      <span class="skill-pill">SEO</span>
+      <span class="skill-pill">Content Strategy</span>
+      <span class="skill-pill">Google Ads</span>
+      <span class="skill-pill">Meta Ads</span>
+      <span class="skill-pill">Audience Segmentation</span>
+      <span class="skill-pill">CRM Integration</span>
+      <span class="skill-pill">SQL · Excel</span>
+      <span class="skill-pill">B2B + B2C</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="m-item">Marketing Automation</span><span class="m-item">Brand Strategy</span><span class="m-item">Email Campaigns</span><span class="m-item">Adobe Campaign</span><span class="m-item">Audience Segmentation</span><span class="m-item">Content Marketing</span><span class="m-item">SEO Optimization</span><span class="m-item">Lead Generation</span><span class="m-item">B2B · B2C</span><span class="m-item">Performance Analytics</span><span class="m-item">CRM Integration</span><span class="m-item">SMS · Push · Web</span>
+    <span class="m-item">Marketing Automation</span><span class="m-item">Brand Strategy</span><span class="m-item">Email Campaigns</span><span class="m-item">Adobe Campaign</span><span class="m-item">Audience Segmentation</span><span class="m-item">Content Marketing</span><span class="m-item">SEO Optimization</span><span class="m-item">Lead Generation</span><span class="m-item">B2B · B2C</span><span class="m-item">Performance Analytics</span><span class="m-item">CRM Integration</span><span class="m-item">SMS · Push · Web</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="sec-head reveal">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Selected<br><em>Work</em></h2>
+  </div>
+  <p class="work-intro reveal">Campaigns, content systems, and brand builds spanning cleantech, hospitality, political outreach, and multi-brand agency environments — each one wired to measurable outcomes.</p>
+
+  <div class="work-grid reveal">
+
+    <!-- 1. SafEarth -->
+    <div class="wc">
+      <div class="wc-visual bg-safearth">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="10" fill="#f5a623" opacity="0.9"/>
+            <line x1="22" y1="6" x2="22" y2="11" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="33" x2="22" y2="38" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6" y1="22" x2="11" y2="22" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="33" y1="22" x2="38" y2="22" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="11" y1="11" x2="15" y2="15" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="29" y1="29" x2="33" y2="33" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="33" y1="11" x2="29" y2="15" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="15" y1="29" x2="11" y2="33" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 26 Q18 20 24 20 Q20 26 16 26Z" fill="rgba(100,220,130,0.9)"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.4rem;">SafEarth</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.5);">Clean Technologies</div>
+          <div class="wc-channel-pills">
+            <span>EMAIL</span><span>SMS</span><span>PUSH</span><span>SEO</span><span>SOCIAL</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2B · CleanTech · Full Funnel</div>
+        <div class="wc-title">SafEarth Clean Technologies</div>
+        <div class="wc-metric">Automated Email/SMS/Push journeys · +28% qualified leads · +85% social engagement · 95%+ dispatch success · 40% fewer errors</div>
+        <div class="wc-links">
+          <a href="https://safearth.in/" target="_blank" class="wc-link">Live Site <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+          <a href="http://blog.safearth.in" target="_blank" class="wc-link secondary">Blog <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+          <a href="http://youtube.com/@safearthrenewables" target="_blank" class="wc-link secondary">YouTube <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Aashiyana -->
+    <div class="wc">
+      <div class="wc-visual bg-aashiyana">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <path d="M22 6 L38 20 L38 38 L6 38 L6 20 Z" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/>
+            <path d="M22 6 L38 20" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+            <path d="M22 6 L6 20" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+            <rect x="15" y="26" width="14" height="12" rx="1" fill="rgba(255,255,255,0.12)"/>
+            <circle cx="22" cy="32" r="2" fill="rgba(255,200,140,0.9)"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.4rem;">Aashiyana</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.5);">Homestay Bhopal</div>
+          <div class="wc-channel-pills">
+            <span>EMAIL</span><span>SMS</span><span>SEO</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2C · Hospitality · Automation + SEO</div>
+        <div class="wc-title">Aashiyana Homestay</div>
+        <div class="wc-metric">+25% booking conversions · +35% Google impressions · Automated inquiry workflows · Metadata & SEO strategy</div>
+        <div class="wc-links">
+          <a href="https://www.aashiyanahomestaybhopal.com/" target="_blank" class="wc-link">Live Site <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. AstroTell -->
+    <div class="wc">
+      <div class="wc-visual bg-astro">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="16" stroke="rgba(150,180,255,0.25)" stroke-width="1"/>
+            <circle cx="22" cy="22" r="9" stroke="rgba(150,180,255,0.2)" stroke-width="1"/>
+            <circle cx="22" cy="8" r="2.5" fill="rgba(200,210,255,0.85)"/>
+            <circle cx="35" cy="22" r="1.5" fill="rgba(200,210,255,0.6)"/>
+            <circle cx="12" cy="33" r="1" fill="rgba(200,210,255,0.5)"/>
+            <circle cx="32" cy="33" r="1.8" fill="rgba(200,210,255,0.7)"/>
+            <circle cx="10" cy="14" r="1" fill="rgba(200,210,255,0.4)"/>
+            <path d="M19 14 Q15 22 19 30 Q12 26 12 22 Q12 18 19 14Z" fill="rgba(255,210,100,0.55)"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.4rem;">AstroTell</div>
+          <div class="brand-sub" style="color:rgba(180,190,255,0.6);">Astrology Platform</div>
+          <div class="wc-channel-pills">
+            <span>WEB CONTENT</span><span>SEO</span><span>COPY</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2C · Wellness · Content Strategy</div>
+        <div class="wc-title">AstroTell</div>
+        <div class="wc-metric">Full website content strategy · SEO-led copy · Brand voice development for astrology & wellness platform</div>
+        <div class="wc-links">
+          <a href="http://astroltell.in" target="_blank" class="wc-link">Live Site <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. I-PAC -->
+    <div class="wc">
+      <div class="wc-visual bg-ipac">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect x="15" y="14" width="14" height="4" rx="0.5" fill="rgba(255,153,0,0.75)"/>
+            <rect x="15" y="18" width="14" height="4" rx="0.5" fill="rgba(255,255,255,0.75)"/>
+            <rect x="15" y="22" width="14" height="4" rx="0.5" fill="rgba(19,136,8,0.75)"/>
+            <circle cx="22" cy="20" r="2.5" stroke="rgba(0,0,128,0.8)" stroke-width="1" fill="none"/>
+            <circle cx="22" cy="22" r="18" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.4rem;">I-PAC</div>
+          <div class="brand-sub" style="color:rgba(180,200,255,0.6);">Political Action Committee</div>
+          <div class="wc-channel-pills">
+            <span>SMS</span><span>VIDEO</span><span>DIGITAL</span><span>2M+ DAILY</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2C · Political Consultancy · Mass Scale</div>
+        <div class="wc-title">I-PAC</div>
+        <div class="wc-metric">Automated SMS & digital outreach reaching 2M+ users daily · Election campaign video production · +20% follower growth · Cross-platform message consistency</div>
+        <div class="wc-links">
+          <a href="https://www.indianpac.com/" target="_blank" class="wc-link">Website <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+          <a href="https://www.youtube.com/@ipac" target="_blank" class="wc-link secondary">YouTube <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. TEDx Panaji -->
+    <div class="wc">
+      <div class="wc-visual bg-tedx">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect x="17" y="6" width="10" height="19" rx="5" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="rgba(255,255,255,0.08)"/>
+            <path d="M10 23 Q10 34 22 34 Q34 34 34 23" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+            <line x1="22" y1="34" x2="22" y2="40" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+            <line x1="14" y1="40" x2="30" y2="40" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+          </svg>
+          <div style="display:flex;align-items:center;gap:0.4rem;margin-top:0.25rem;">
+            <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#e60000;">TED</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:rgba(255,255,255,0.85);">x</span>
+          </div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.5);">Panaji, Goa</div>
+          <div class="wc-channel-pills">
+            <span>PHOTOGRAPHY</span><span>EVENTS</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">Creative · Events · Photography</div>
+        <div class="wc-title">TEDx Panaji</div>
+        <div class="wc-metric">Led photography team across live events · Edited & published full event coverage · Visual storytelling for Goa's TED community</div>
+        <div class="wc-links">
+          <a href="https://www.ted.com/tedx/events/panaji" target="_blank" class="wc-link">TEDx Goa <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+          <a href="https://drive.google.com/drive/folders/1BwYBFqEziXdSAh1PIykYJJxfnmYeAAFU" target="_blank" class="wc-link secondary">Photos <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Agency & Multi-Brand (Vinsan — no casino/BJP names in visual) -->
+    <div class="wc">
+      <div class="wc-visual bg-vinsan">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- 4 squares = multi-brand grid -->
+            <rect x="6" y="6" width="14" height="14" rx="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="rgba(255,255,255,0.06)"/>
+            <rect x="24" y="6" width="14" height="14" rx="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="rgba(255,255,255,0.06)"/>
+            <rect x="6" y="24" width="14" height="14" rx="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="rgba(255,255,255,0.06)"/>
+            <rect x="24" y="24" width="14" height="14" rx="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="rgba(255,255,255,0.06)"/>
+            <circle cx="13" cy="13" r="3" fill="rgba(255,215,0,0.4)"/>
+            <circle cx="31" cy="13" r="3" fill="rgba(100,220,255,0.4)"/>
+            <circle cx="13" cy="31" r="3" fill="rgba(100,255,150,0.4)"/>
+            <circle cx="31" cy="31" r="3" fill="rgba(255,150,100,0.4)"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.2rem;">Agency Work</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.45);">20+ Brands · Goa & Beyond</div>
+          <div class="wc-channel-pills">
+            <span>CONTENT</span><span>CREATIVES</span><span>ADS</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2C · Agency · Multi-Brand Management</div>
+        <div class="wc-title">Multi-Brand Portfolio</div>
+        <div class="wc-metric">Content calendars, creatives, brochures & digital ads across 20+ clients including hospitality groups, tourism boards, government bodies, entertainment venues, and lifestyle brands across Goa, Maharashtra & MP</div>
+        <div class="wc-links">
+          <a href="https://drive.google.com/drive/folders/1N90fNPvms8MxEVTmaw1vzfoFlDNAq1rj" target="_blank" class="wc-link">View All Work <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Political Campaigns (no BJP branding) -->
+    <div class="wc">
+      <div class="wc-visual" style="background:linear-gradient(135deg,#1a1a1a 0%,#2d3a2d 50%,#3d5c3d 100%);">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- megaphone -->
+            <path d="M8 16 L22 10 L22 34 L8 28 Z" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="rgba(255,255,255,0.06)"/>
+            <rect x="6" y="16" width="4" height="12" rx="1" fill="rgba(255,255,255,0.15)"/>
+            <path d="M22 16 Q32 14 34 22 Q32 30 22 28" stroke="rgba(255,255,255,0.35)" stroke-width="1" fill="none"/>
+            <circle cx="36" cy="22" r="3" stroke="rgba(255,200,50,0.5)" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.2rem;">Political Campaigns</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.4);">Goa · 2021</div>
+          <div class="wc-channel-pills">
+            <span>COPY</span><span>VIDEO</span><span>SOCIAL</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2C · Political · Copywriting & Video</div>
+        <div class="wc-title">Political Campaign Work</div>
+        <div class="wc-metric">Campaign copywriting, speech scripting & video production for Goa-based political outreach — 1M+ combined views, +35% follower growth across digital platforms</div>
+        <div class="wc-links">
+          <a href="https://drive.google.com/drive/folders/16OJ__kmhMI-wKOvcR-QS-vaud_yCJz3T" target="_blank" class="wc-link">View Work <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Match Lagaa -->
+    <div class="wc">
+      <div class="wc-visual bg-match">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <path d="M12 32 L30 14" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M30 14 L35 9 L35 19 Z" fill="rgba(255,255,255,0.25)"/>
+            <circle cx="10" cy="34" r="5" stroke="rgba(255,200,50,0.75)" stroke-width="1.5" fill="rgba(255,200,50,0.12)"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.4rem;">Match Lagaa</div>
+          <div class="brand-sub" style="color:rgba(100,255,150,0.5);">Sports Content Platform</div>
+          <div class="wc-channel-pills">
+            <span>SEO</span><span>VIDEO</span><span>SOCIAL</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">B2C · Sports Platform · Content</div>
+        <div class="wc-title">Match Lagaa</div>
+        <div class="wc-metric">Website SEO optimisation · Original video & social content production · Audience traffic & engagement growth</div>
+        <div class="wc-links">
+          <a href="https://drive.google.com/drive/folders/1XBdgOQSPmJryMMhl9vM4B0pl9Qrikr2K" target="_blank" class="wc-link">View Work <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Newsroom -->
+    <div class="wc">
+      <div class="wc-visual bg-media">
+        <div class="brand-wordmark">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect x="6" y="10" width="32" height="26" rx="2" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
+            <line x1="12" y1="18" x2="32" y2="18" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <line x1="12" y1="23" x2="32" y2="23" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+            <line x1="12" y1="28" x2="24" y2="28" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+            <rect x="26" y="22" width="8" height="8" rx="0.5" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          </svg>
+          <div class="brand-name" style="color:#fff;font-size:1.2rem;">Newsroom</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.4);">Prudent Media · Times of India</div>
+          <div class="wc-channel-pills">
+            <span>REPORTING</span><span>PHOTOGRAPHY</span>
+          </div>
+        </div>
+      </div>
+      <div class="wc-body">
+        <div class="wc-tag">Journalism · Editorial · Foundation</div>
+        <div class="wc-title">Newsroom — Prudent Media & TOI</div>
+        <div class="wc-metric">Live reporting, daily news production & editorial photography — the storytelling foundation behind every campaign built since</div>
+        <div class="wc-links">
+          <a href="https://drive.google.com/drive/folders/1ZeKqxYH2IB1MQLmRM-K01tEede7skBIW" target="_blank" class="wc-link">View Work <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec sec-alt" id="experience">
+  <div class="sec-head reveal">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Career<br><em>Journey</em></h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-row reveal">
+      <div>
+        <div class="exp-period">May 2024 — Present</div>
+        <div class="exp-co">Aashiyana Homestay</div>
+        <div class="exp-loc">Remote</div>
+        <span class="badge badge-b2c">B2C</span>
+      </div>
+      <div>
+        <div class="exp-role">Brand Strategist</div>
+        <ul class="exp-points">
+          <li>Built automated email and SMS inquiry workflows, increasing booking conversions by <span class="kpi">25%</span></li>
+          <li>Structured data-capture schemas to improve audience segmentation accuracy</li>
+          <li>Improved Google Search impressions by <span class="kpi">35%</span> through SEO optimisation and structured metadata</li>
+          <li>Supported website and campaign performance tracking</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-row reveal">
+      <div>
+        <div class="exp-period">May 2023 — Mar 2024</div>
+        <div class="exp-co">SafEarth Clean Technologies</div>
+        <div class="exp-loc">Bengaluru</div>
+        <span class="badge badge-b2b">B2B</span>
+      </div>
+      <div>
+        <div class="exp-role">Content Marketing Manager</div>
+        <ul class="exp-points">
+          <li>Developed and executed automated Email, SMS, and Push campaigns, increasing qualified leads by <span class="kpi">28%</span></li>
+          <li>Designed workflow logic and schema-based targeting, reducing campaign errors by <span class="kpi">40%</span></li>
+          <li>Supported CRM and website integrations, enabling automated lead ingestion pipelines</li>
+          <li>Maintained <span class="kpi">95%+</span> dispatch success rate through proactive troubleshooting</li>
+          <li>Scaled engagement across social media, blogs, and YouTube by <span class="kpi">85%</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-row reveal">
+      <div>
+        <div class="exp-period">Jun 2022 — May 2023</div>
+        <div class="exp-co">Vinsan World</div>
+        <div class="exp-loc">Goa</div>
+        <span class="badge badge-b2c">B2C · Agency</span>
+      </div>
+      <div>
+        <div class="exp-role">Asst. Copy Manager / Content Curator</div>
+        <ul class="exp-points">
+          <li>Managed multi-channel content workflows for <span class="kpi">20+ brands</span> including Big Daddy, WHP, Casino Vegas, Goa Govt., Karnataka & MP Tourism</li>
+          <li>Produced content calendars, creatives, brochures, banners, and digital ads at scale</li>
+          <li>Coordinated with designers, vendors, and cross-functional teams for on-time delivery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-row reveal">
+      <div>
+        <div class="exp-period">Oct 2021 — May 2022</div>
+        <div class="exp-co">I-PAC</div>
+        <div class="exp-loc">Hyderabad</div>
+        <span class="badge badge-b2c">B2C · Political</span>
+      </div>
+      <div>
+        <div class="exp-role">Senior Executive — Producer</div>
+        <ul class="exp-points">
+          <li>Managed large-scale automated SMS and digital outreach campaigns reaching <span class="kpi">2M+ users daily</span></li>
+          <li>Produced election campaign content ensuring message consistency across all platforms</li>
+          <li>Directed and edited campaign videos contributing to <span class="kpi">20% follower growth</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-row reveal">
+      <div>
+        <div class="exp-period">Jun 2021 — Sep 2021</div>
+        <div class="exp-co">BJP Goa / Goan Vichaar</div>
+        <div class="exp-loc">Goa</div>
+        <span class="badge badge-b2c">B2C · Political</span>
+      </div>
+      <div>
+        <div class="exp-role">Content Writer / Copywriter</div>
+        <ul class="exp-points">
+          <li>Scripted speeches and campaign videos achieving <span class="kpi">1M+ combined views</span></li>
+          <li>Increased digital visibility with <span class="kpi">35% follower growth</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-row reveal">
+      <div>
+        <div class="exp-period">Jul 2019 — Mar 2020</div>
+        <div class="exp-co">Match Lagaa</div>
+        <div class="exp-loc">Pune</div>
+        <span class="badge badge-b2c">B2C</span>
+      </div>
+      <div>
+        <div class="exp-role">Content Curator</div>
+        <ul class="exp-points">
+          <li>Optimised website content to improve SEO visibility and user engagement</li>
+          <li>Produced original video and social media content driving audience growth</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec sec-dark" id="results">
+  <div class="sec-head reveal">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Measurable<br><em>Impact</em></h2>
+  </div>
+  <div class="results-strip reveal">
+    <div class="r-cell"><div class="r-big">2M+</div><div class="r-ctx">I-PAC · Daily Reach</div><div class="r-desc">Automated SMS and digital outreach reaching over two million users every day</div></div>
+    <div class="r-cell"><div class="r-big">28%</div><div class="r-ctx">SafEarth · Lead Growth</div><div class="r-desc">Increase in qualified B2B leads through automated multi-channel journeys</div></div>
+    <div class="r-cell"><div class="r-big">85%</div><div class="r-ctx">SafEarth · Engagement</div><div class="r-desc">Social, blog & YouTube engagement growth through strategic content programming</div></div>
+    <div class="r-cell"><div class="r-big">95%+</div><div class="r-ctx">Dispatch Success Rate</div><div class="r-desc">Campaign delivery reliability maintained through proactive troubleshooting</div></div>
+  </div>
+  <div class="results-strip reveal" style="border-top:none;">
+    <div class="r-cell"><div class="r-big">35%</div><div class="r-ctx">Google Impressions</div><div class="r-desc">SEO and structured metadata improvements driving organic search growth</div></div>
+    <div class="r-cell"><div class="r-big">40%</div><div class="r-ctx">Fewer Campaign Errors</div><div class="r-desc">Schema-based targeting and workflow logic reducing automated campaign errors</div></div>
+    <div class="r-cell"><div class="r-big">25%</div><div class="r-ctx">Booking Conversions</div><div class="r-desc">Email and SMS automation converting more inquiries to confirmed bookings</div></div>
+    <div class="r-cell"><div class="r-big">1M+</div><div class="r-ctx">Video Views</div><div class="r-desc">Campaign video content achieving over one million combined views</div></div>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section class="sec sec-alt" id="channels">
+  <div class="sec-head reveal">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Channel<br><em>Expertise</em></h2>
+  </div>
+  <div class="ch-grid reveal">
+    <div class="ch-card"><div class="ch-icon">✉️</div><div class="ch-name">Email Marketing</div><div class="ch-desc">End-to-end campaign architecture — schema-based segmentation, automated journey design, deliverability optimisation, and performance analysis.</div><div class="ch-tools"><span class="tool">Adobe Campaign</span><span class="tool">HubSpot</span><span class="tool">WebEngage</span><span class="tool">Zoho</span></div></div>
+    <div class="ch-card"><div class="ch-icon">📲</div><div class="ch-name">SMS & Push</div><div class="ch-desc">Mass outreach at scale and precision push notifications. Built and managed workflows reaching 2M+ users daily with consistent dispatch reliability.</div><div class="ch-tools"><span class="tool">WebEngage</span><span class="tool">Adobe Campaign</span><span class="tool">API Integration</span></div></div>
+    <div class="ch-card"><div class="ch-icon">🔍</div><div class="ch-name">SEO & Web</div><div class="ch-desc">Organic search strategy, structured metadata, content architecture, and website performance. Delivered 35% Google Search impression growth.</div><div class="ch-tools"><span class="tool">Google Analytics</span><span class="tool">Search Console</span><span class="tool">Structured Data</span></div></div>
+    <div class="ch-card"><div class="ch-icon">📱</div><div class="ch-name">Social Media</div><div class="ch-desc">Multi-platform content calendars, creative direction, and community management for 20+ brands. Scaled engagement by 85%.</div><div class="ch-tools"><span class="tool">Meta Insights</span><span class="tool">Instagram</span><span class="tool">YouTube</span><span class="tool">LinkedIn</span></div></div>
+    <div class="ch-card"><div class="ch-icon">📈</div><div class="ch-name">Paid Advertising</div><div class="ch-desc">Google Search, Display & Video campaigns alongside Meta paid social. Google Ads certified with hands-on B2B and B2C experience.</div><div class="ch-tools"><span class="tool">Google Ads</span><span class="tool">Meta Ads</span><span class="tool">Display & Video</span></div></div>
+    <div class="ch-card"><div class="ch-icon">⚙️</div><div class="ch-name">Marketing Automation</div><div class="ch-desc">Workflow design, CRM integration, data-capture schema architecture, and end-to-end lead pipeline automation. 40% fewer campaign errors.</div><div class="ch-tools"><span class="tool">Adobe Campaign</span><span class="tool">CRM/API</span><span class="tool">SQL</span><span class="tool">Excel</span></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-head reveal">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">The Person<br><em>Behind the Work</em></h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-col">
+      <p class="about-quote">"I believe <mark>great marketing</mark> lives at the intersection of empathy and analytics — understanding people deeply enough to reach them at precisely the right moment."</p>
+      <div class="about-body">
+        <p>With a foundation in journalism and mass communication, I came into marketing with a storyteller's instinct and a researcher's rigour. Eight years in, that combination still shapes how I approach every brief — understand the audience first, then build the system to reach them.</p>
+        <p>I've operated across B2B cleantech, direct-to-consumer hospitality, large-scale political campaigns, and multi-brand agency setups. Each context demanded different muscles. Based in Bengaluru, fluent in data, native in narrative.</p>
+      </div>
+      <div class="cred-title">Languages</div>
+      <div class="lang-row">
+        <span class="lang-chip">English — Bilingual</span>
+        <span class="lang-chip">Konkani — Full Professional</span>
+        <span class="lang-chip">Hindi — Full Professional</span>
+        <span class="lang-chip">Marathi — Full Professional</span>
+      </div>
+      <div class="cred-title">Live Work</div>
+      <div class="live-links">
+        <a href="https://www.aashiyanahomestaybhopal.com/" target="_blank" class="live-link">↗ aashiyanahomestaybhopal.com</a>
+        <a href="https://safearth.in/" target="_blank" class="live-link">↗ safearth.in</a>
+        <a href="http://blog.safearth.in" target="_blank" class="live-link">↗ blog.safearth.in</a>
+        <a href="http://astroltell.in" target="_blank" class="live-link">↗ astroltell.in</a>
+        <a href="http://youtube.com/@safearthrenewables" target="_blank" class="live-link">↗ youtube.com/@safearthrenewables</a>
+      </div>
+    </div>
+    <div class="about-col">
+      <div class="cred-title" style="margin-top:0;">Education</div>
+      <div class="edu-item"><div class="edu-degree">Master of Arts in New Media</div><div class="edu-school">MIT-ADT University, Pune · 2019 – 2021</div></div>
+      <div class="edu-item"><div class="edu-degree">BA — Journalism & Mass Communication</div><div class="edu-school">St. Xavier's College, Goa · 2015 – 2018</div></div>
+      <div class="cred-title">Certifications</div>
+      <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Google Ads Certification</div><span class="cert-by">Search, Display & Video · Google</span></div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Content Marketing Certification</div><span class="cert-by">HubSpot Academy</span></div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Google Digital Unlocked</div><span class="cert-by">Google</span></div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Fundamentals of Digital Marketing</div><span class="cert-by">Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-dark" id="contact">
+  <div class="contact-wrap">
+    <p class="contact-label">Let's work together</p>
+    <h2 class="contact-heading">Ready to build<br><em>something great?</em></h2>
+    <p class="contact-sub">Open to full-time roles, consulting projects, and marketing partnerships.</p>
+    <div class="contact-row">
+      <a href="mailto:sionamadhale@gmail.com" class="c-item"><div class="c-lbl">Email</div><div class="c-val">sionamadhale@gmail.com</div></a>
+      <a href="tel:+917972449478" class="c-item"><div class="c-lbl">Phone</div><div class="c-val">+91 79724 49478</div></a>
+      <a href="https://linkedin.com/in/sionamadhale" target="_blank" class="c-item"><div class="c-lbl">LinkedIn</div><div class="c-val">sionamadhale</div></a>
+      <div class="c-item" style="opacity:0.4;cursor:default;"><div class="c-lbl">Location</div><div class="c-val">Bengaluru, India</div></div>
+    </div>
+    <div class="drive-section">
+      <div class="drive-title">All Portfolio Folders</div>
+      <div class="drive-links">
+        <a href="https://drive.google.com/drive/folders/1N90fNPvms8MxEVTmaw1vzfoFlDNAq1rj" target="_blank" class="drive-btn">Master Portfolio Drive</a>
+        <a href="https://safearth.in/" target="_blank" class="drive-btn">SafEarth Website</a>
+        <a href="https://www.aashiyanahomestaybhopal.com/" target="_blank" class="drive-btn">Aashiyana Website</a>
+        <a href="http://astroltell.in" target="_blank" class="drive-btn">AstroTell Website</a>
+        <a href="https://www.indianpac.com/" target="_blank" class="drive-btn">I-PAC Website</a>
+        <a href="https://www.ted.com/tedx/events/panaji" target="_blank" class="drive-btn">TEDx Panaji</a>
+        <a href="http://youtube.com/@safearthrenewables" target="_blank" class="drive-btn">SafEarth YouTube</a>
+        <a href="http://blog.safearth.in" target="_blank" class="drive-btn">SafEarth Blog</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Siona Madhale — Marketing Portfolio</span>
+  <span>Bengaluru, India · sionamadhale@gmail.com</span>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (i * 0.04) + 's';
+      e.target.classList.add('in');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => obs.observe(el));
+
+// Nav active
+const secs = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+  });
+});
+</script>
+</body>
+</html>
